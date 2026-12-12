@@ -10,7 +10,9 @@ perl cronlap.pl schedule.txt
 overlap: backup report at 0 *
 ```
 
-Each row is name, minute, hour. It treats literal fields as slots and does not expand cron ranges.
+## How it works
+
+cronlap reads rows containing a job name, minute, and hour, then compares every pair of literal slots. It prints the names that share a slot and exits 1 when it finds an overlap. The current parser leaves ranges and other cron expressions as written.
 
 ```
 perl test_cronlap.pl
@@ -18,4 +20,4 @@ perl test_cronlap.pl
 
 Core Perl modules only.
 
-What is not built yet is in [ROADMAP.md](ROADMAP.md): Ranges, lists, steps, time zones, and a full cron parser.
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
